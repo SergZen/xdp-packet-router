@@ -1,0 +1,17 @@
+[package]
+name = "xdp-packet-router-ebpf"
+version = "0.1.0"
+edition.workspace = true
+
+[dependencies]
+xdp-packet-router-common = { path = "../xdp-packet-router-common" }
+
+aya-ebpf = { workspace = true }
+aya-log-ebpf = { workspace = true }
+
+[build-dependencies]
+which = { workspace = true }
+
+[[bin]]
+name = "xdp-packet-router"
+path = "src/main.rs"
