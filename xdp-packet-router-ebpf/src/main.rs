@@ -58,7 +58,7 @@ fn try_xdp_packet_router(ctx: XdpContext) -> Result<u32, ()> {
     }
 
     let ipv4_hdr: *const Ipv4Hdr = ptr_at(&ctx, EthHdr::LEN)?;
-    let ihl = unsafe { (*ipv4_hdr).ihl() as usize * 4 };
+    let ihl = unsafe { (*ipv4_hdr).ihl() as usize };
     if ihl < Ipv4Hdr::LEN {
         return Ok(xdp_action::XDP_PASS);
     }
